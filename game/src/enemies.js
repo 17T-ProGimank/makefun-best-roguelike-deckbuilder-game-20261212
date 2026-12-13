@@ -1,0 +1,85 @@
+// enemies.js — 22 yokai of the paper-moon road: 19 wild spirits, 2 elites
+// and the two-phase Paper Moon Oni. Each has a fixed move pattern, so the
+// intent badge can show the EXACT incoming damage after all modifiers.
+// Move kinds: hit {amt,hits}, guard {block}, buff {str}, hex {weak/vuln
+// on the ronin}, drain {amt,heal}, summon {id} (boss phase 2).
+const E = (id, name, hp, tier, kind, body, accent, moves, flavor) =>
+  ({ id, name, hp, tier, kind, body, accent, moves, flavor });
+
+export const ENEMIES = [
+  E('kappa', 'Kappa of the Ford', 34, 'normal', 'kappa', '#2e6f5e', '#d9a441',
+    [{ k: 'hit', amt: 7 }, { k: 'guard', block: 8 }, { k: 'hit', amt: 9 }],
+    'It bows. The water on its head does not spill. Yet.'),
+  E('tanuki', 'Tanuki Trickster', 30, 'normal', 'tanuki', '#7a4a2b', '#e8dcc0',
+    [{ k: 'hit', amt: 6, hits: 2 }, { k: 'hex', weak: 1 }, { k: 'hit', amt: 8 }],
+    'Its drum-belly beats a rhythm your feet want to follow.'),
+  E('hitodama', 'Hitodama Wisp', 24, 'normal', 'wisp', '#3a5a8c', '#bfe3ff',
+    [{ k: 'hit', amt: 8 }, { k: 'hit', amt: 5, hits: 2 }],
+    'A soul that refused the river. It is still refusing.'),
+  E('kasa', 'Kasa-Obake Umbrella', 28, 'normal', 'umbrella', '#8c3a34', '#e8dcc0',
+    [{ k: 'hit', amt: 6 }, { k: 'guard', block: 7 }, { k: 'hit', amt: 10 }],
+    'One eye, one leg, one very long tongue.'),
+  E('rokuro', 'Rokurokubi', 38, 'normal', 'longneck', '#5b4a7a', '#e8c8d8',
+    [{ k: 'hit', amt: 9 }, { k: 'hex', vuln: 1 }, { k: 'hit', amt: 7, hits: 2 }],
+    'Her neck crosses the room before her smile does.'),
+  E('nekomata', 'Nekomata', 36, 'normal', 'cat', '#33302e', '#d94f30',
+    [{ k: 'hit', amt: 5, hits: 3 }, { k: 'buff', str: 2 }, { k: 'hit', amt: 11 }],
+    'Two tails, and both of them are on fire.'),
+  E('tengu', 'Crow Tengu', 42, 'normal', 'tengu', '#2b3a55', '#c0392b',
+    [{ k: 'hit', amt: 10 }, { k: 'hit', amt: 6, hits: 2 }, { k: 'guard', block: 10 }],
+    'It judges your sword form. It is not impressed.'),
+  E('jorogumo', 'Jorogumo Widow', 44, 'normal', 'spider', '#4a2438', '#d9a441',
+    [{ k: 'hex', weak: 2 }, { k: 'hit', amt: 11 }, { k: 'drain', amt: 7, heal: 7 }],
+    'She offers tea. The cup is full of thread.'),
+  E('oni-imp', 'Oni Imp', 32, 'normal', 'imp', '#a03a2a', '#f2d492',
+    [{ k: 'hit', amt: 9 }, { k: 'hit', amt: 12 }, { k: 'guard', block: 6 }],
+    'Small horns, enormous opinions.'),
+  E('yuki', 'Yuki-Onna', 40, 'normal', 'snowwoman', '#7a93b8', '#ffffff',
+    [{ k: 'hex', weak: 1, vuln: 1 }, { k: 'hit', amt: 12 }, { k: 'hit', amt: 8 }],
+    'The snow around her falls upward.'),
+  E('baku', 'Baku Dream-Eater', 46, 'normal', 'baku', '#6b5a8c', '#e8dcc0',
+    [{ k: 'drain', amt: 8, heal: 8 }, { k: 'hit', amt: 10 }, { k: 'guard', block: 12 }],
+    'It has eaten your last three dreams. It wants the fourth.'),
+  E('kitsune', 'Kitsune of Nine Sparks', 43, 'normal', 'fox', '#b85c2e', '#ffe9c9',
+    [{ k: 'hit', amt: 6, hits: 2 }, { k: 'buff', str: 2 }, { k: 'hit', amt: 13 }],
+    'Count the tails. Count again. There are more now.'),
+  E('nurikabe', 'Nurikabe Wall', 58, 'normal', 'wall', '#5a5348', '#cbbf9e',
+    [{ k: 'guard', block: 14 }, { k: 'hit', amt: 13 }, { k: 'guard', block: 10 }],
+    'The road ends here. The road insists.'),
+  E('gashadokuro', 'Gashadokuro Bones', 52, 'normal', 'skeleton', '#d8d2c0', '#2b2b2b',
+    [{ k: 'hit', amt: 14 }, { k: 'hit', amt: 7, hits: 2 }, { k: 'buff', str: 3 }],
+    'A giant made of everyone the famine forgot.'),
+  E('umibozu', 'Umibozu of the Deep', 55, 'normal', 'sea', '#1f3a5f', '#9fd8e8',
+    [{ k: 'hit', amt: 12 }, { k: 'hex', vuln: 2 }, { k: 'hit', amt: 8, hits: 2 }],
+    'The wave stands up and looks at you.'),
+  E('kamaitachi', 'Kamaitachi Weasel', 33, 'normal', 'weasel', '#8c7a3a', '#f2e6c9',
+    [{ k: 'hit', amt: 4, hits: 3 }, { k: 'hit', amt: 9 }, { k: 'hit', amt: 4, hits: 3 }],
+    'You feel the cut a breath after it happens.'),
+  E('hannya', 'Hannya Mask', 47, 'normal', 'mask', '#e3dcc8', '#a02c22',
+    [{ k: 'hex', vuln: 2 }, { k: 'hit', amt: 13 }, { k: 'drain', amt: 9, heal: 6 }],
+    'Jealousy, carved in cypress, still warm.'),
+  E('tsuchigumo', 'Tsuchigumo Earth-Spider', 50, 'normal', 'spider', '#3f4a2e', '#d9a441',
+    [{ k: 'hit', amt: 11 }, { k: 'guard', block: 12 }, { k: 'hit', amt: 6, hits: 2 }],
+    'The hill you rested on opens its eyes.'),
+  E('wanyudo', 'Wanyudo Wheel', 45, 'normal', 'wheel', '#7a2e22', '#ffb347',
+    [{ k: 'hit', amt: 10 }, { k: 'buff', str: 2 }, { k: 'hit', amt: 7, hits: 2 }],
+    'A burning cartwheel with a face in the hub. It rolls uphill.'),
+  // ---------------- elites ----------------
+  E('daidarabotchi', 'DAIDARABOTCHI', 96, 'elite', 'giant', '#3a4a3a', '#d9a441',
+    [{ k: 'hit', amt: 16 }, { k: 'guard', block: 16 }, { k: 'hit', amt: 9, hits: 2 }, { k: 'buff', str: 3 }],
+    'Mountains are its footprints. Lakes are where it knelt.'),
+  E('shuten', 'SHUTEN-DOJI, Drunk King', 88, 'elite', 'oni', '#8c2b22', '#f2d492',
+    [{ k: 'buff', str: 3 }, { k: 'hit', amt: 15 }, { k: 'drain', amt: 11, heal: 10 }, { k: 'hit', amt: 8, hits: 2 }],
+    'He offers you the cup first. That is the trap and the honor.'),
+  // ---------------- boss ----------------
+  E('papermoon', 'THE PAPER MOON ONI', 175, 'boss', 'boss', '#a02c22', '#f6e7c8',
+    [{ k: 'hit', amt: 15 }, { k: 'hex', weak: 1, vuln: 1 }, { k: 'hit', amt: 9, hits: 2 },
+     { k: 'guard', block: 18 }, { k: 'hit', amt: 19 }],
+    'It tore the moon out of a print and wears it as a mask.'),
+];
+
+export const ENEMY_BY_ID = Object.fromEntries(ENEMIES.map((e) => [e.id, e]));
+export const BOSS_PHASE2 = [
+  { k: 'buff', str: 3 }, { k: 'hit', amt: 11, hits: 2 }, { k: 'summon', id: 'hitodama' },
+  { k: 'hit', amt: 22 }, { k: 'hex', vuln: 2 },
+];
