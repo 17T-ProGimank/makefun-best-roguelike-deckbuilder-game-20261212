@@ -54,5 +54,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, '127.0.0.1', () => {
-  console.log(`IRONBLOOM is growing on http://localhost:${port}`);
+  console.log(`INKBOUND RONIN unrolls on http://localhost:${port}`);
 });

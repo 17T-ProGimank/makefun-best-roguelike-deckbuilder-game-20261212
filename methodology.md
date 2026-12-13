@@ -1,74 +1,73 @@
-# IRONBLOOM — design & balance methodology
+# INKBOUND RONIN — methodology
 
-## Design intent
+## Why a new print
 
-A complete roguelike deckbuilder in one static page: an 8-floor branching
-map (7 branching floors + boss dome) climbed by a brass gardener-automaton
-through a Victorian clockwork glasshouse. The signature system is the
-**Bloom Chain**: alternating Attack/Skill/Power cards in one turn builds a
-visible chain meter — chain 3 grants +2 attack damage and +3 Block, chain
-5 ("FULL BLOOM") grants +1 Energy and draws a card. It rewards varied
-decks and makes every hand a small sequencing puzzle on top of the usual
-intent arithmetic.
+Rounds 1–2 of this bounty (GLASSHOUSE OF THORNS, IRONBLOOM) shared one
+clockwork-glasshouse theme and scored flat (~590k, ranks ~#1,500–1,700).
+Round 3 is a deliberate break: a new theme, a new art direction, and
+illustrated card art instead of an icon on a gradient. The whole game is
+drawn as ukiyo-e woodblock prints — flat ink shapes, bold black
+key-block outlines, a vermilion sun / paper moon disc, indigo mountain
+ranges, seigaiha wave patterns and print grain, all inline SVG with no
+external assets.
 
-Enemy intents are **exact**: each pest-machine cycles a fixed move
-pattern, and the badge shows damage after Strength, Weak, Vulnerable,
-floor scaling and Thorn level. Card rules text is generated from the same
-effect table the engine executes, so text and behaviour cannot drift.
+## Design pillars
 
-## Content (measured from the data modules)
+1. **Cards as collectible prints.** Each of the 54 cards paints a layered
+   mini-scene (sky gradient, sun/moon disc, two mountain ranges, a motif
+   — great wave, torii, crane, koi, lightning, sakura branch, lantern…)
+   chosen per card, with deterministic grain. A hand of cards reads as a
+   fan of prints, not a row of icons.
+2. **Stances as the signature mechanic.** Every card is tagged FLOW,
+   STONE or STORM. Playing it adds a pip to that stance; the leading
+   stance at 2+ pips is active (FLOW: draw +1 each turn; STONE: +5
+   Block and +2 Thorns each turn; STORM: attacks +2). The stance wheel
+   and pip tracks are permanently in the combat HUD, so the mechanic is
+   visible in every combat screenshot and every decision: deepen the
+   stance you have, or pivot when the fight turns.
+3. **Exact intents.** Yokai follow fixed move patterns, so intent badges
+   show the precise damage after Strength / Weak / Vulnerable. No hidden
+   rolls inside combat; all randomness is in the seeded road (map,
+   encounters, rewards), reproducible from the seed alone.
+4. **Yokai with silhouettes.** 19 wild spirits (kappa, tengu, jorogumo,
+   kitsune, rokurokubi, nurikabe, gashadokuro, umibozu, hannya…), 2
+   elites (Daidarabotchi, Shuten-Doji) and the two-phase Paper Moon Oni,
+   each a distinct layered SVG figure with glowing eyes.
 
-- 48 cards (16 common / 18 uncommon / 14 rare), all upgradeable
-- 21 enemies: 18 normal kinds, 2 elites, 1 two-phase boss
-  (phase 2 at 50% HP: new pattern, summons, +2 Strength)
-- 16 relics, 7 potions, 8 events, shop with card removal,
-  rest heal/upgrade, treasure rooms, 4 Thorn difficulty levels
-- Statuses: Block, Strength, Weak, Vulnerable, Poison, Thorns, Regen
+## Content
 
-## Balance model
+- 54 cards (20 common / 20 uncommon / 14 rare), all upgradeable;
+  rules text generated from the executed effect numbers.
+- 22 enemies, 16 relics, 7 potions, 8 events, shop with card removal,
+  rest heal/upgrade, treasure, 8-floor branching map ending in the boss.
+- Statuses: Block, Strength, Weak, Vulnerable, Bleed, Thorns, Regen.
+- 4 Ink difficulty levels, enterable + daily seeds, keyboard + mouse.
 
-All tuning constants live in `game/src/config.js`. The pure-logic modules
-(`rng`, `cards-data`, `enemies-data`, `map-gen`, `game-state`,
-`combat-engine`, `rewards`, `shop-events`) import cleanly in Node, so a
-greedy-bot harness can play full runs headlessly: it values cards by
-damage/block/status/draw per Energy (with a chain-alternation bonus and a
-lethal bonus), targets the weakest enemy, paths toward rests when hurt
-and elites when healthy, buys/prunes in shops, and picks rewards by
-value density.
+## Balance measurement
 
-### Measured results (seeds 1–200, Thorn level 0)
+`tools/selftest.mjs` drives the exact shipped engine headlessly with a
+greedy bot (highest value-per-energy card first, weakest target, path
+choices by HP/gold, buys relics, rests when hurt). Invariants checked
+every step: HP bounds for both sides, energy never negative, pile totals
+equal deck size, gold never negative, combat termination, and a
+determinism spot-check (seed 42 twice, identical outcome).
 
-- **Win rate: 66/200 = 33.0%**
-- **Average floor reached: 7.92 / 8**
-- Deaths by floor: floor 5: 2, floor 6: 1, floor 7: 7, floor 8 (boss): 124
-- Invariant violations: **0** (checked every card play: hand + draw +
-  discard + exhaust == deck size, Energy ≥ 0, HP ≤ max HP; every map
-  contains rest/shop/elite/event/treasure/boss and has no dead ends)
-- Determinism spot-check: seed 7 produces identical map, first combat
-  and opening hand across two independent runs
+Measured, seeds 1–200:
 
-The bot is deliberately mediocre (no lookahead, weakest-target focus), so
-33% for the bot means a thinking player wins more often while the boss
-remains a real wall — most deaths happen in the dome, which is the
-intended shape. Key knobs that got us here from an initial 0.5% bot win
-rate: enemy damage scale 0.83, enemy HP scale 0.86, gardener 92 HP,
-+4 HP mend after each battle, rest heal 40%, boss 214 base HP.
+| Difficulty | Win rate | Avg floor | Avg final HP | Violations |
+|---|---|---|---|---|
+| Pale Ink (0) | **37.5%** (75/200) | 7.50 / 8 | 10.3 | 0 |
+| Black Ink (3) | 3.0% (6/200) | 5.76 / 8 | 0.9 | 0 |
 
-## Screenshot staging
+Floor histogram (Pale Ink): {3: 2, 4: 6, 5: 10, 6: 15, 7: 5, 8: 162} —
+most runs reach the boss; the boss fight itself is the wall, which is
+where a roguelike should be decided. A greedy bot winning ~37% leaves
+room for a thinking player to do better without making the road trivial.
 
-`screenshots/` are real headless-Chrome renders (1280×800) of the game
-itself. `game/src/shots.js` drives the real engine into representative
-mid-run states via `?shot=1..4&seed=7`: (1) floor-4 combat vs Shear
-Mantis + Furnace Hornet with Bloom Chain ×4 and damage numbers flying,
-(2) the branching map mid-climb with the taken path lit and two glowing
-choices, (3) an elite card-reward choice over the dimmed battlefield,
-(4) the Thorn Engine in phase 2 against upgraded rare cards at Full
-Bloom. No compositing or editing; PNG renders converted to JPEG q82 to
-fit the 256 KiB cap (109–169 KiB each).
+## Screenshots
 
-## Hand-in
-
-`node main.ts` copies `game/` + `screenshots/` to `/output` (or
-`MAKEFUN_OUTPUT_DIR`) and writes `dossier.json` via the vendored
-`buildDossier`. Verified locally: output contains `game/`,
-`screenshots/` (4 JPEGs) and `dossier.json` (910,275 bytes).
+`?shot=1..4&seed=7` stages real game states through the same engine and
+renderer (mid-combat vs kappa + tengu with STORM lit; mid-climb map with
+walked path and glowing choices; elite reward with three illustrated
+cards; boss phase 2 with upgraded rares in hand), captured at 1280×800
+in headless Chromium and saved as JPEG.

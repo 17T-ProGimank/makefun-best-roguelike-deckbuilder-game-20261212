@@ -1,9 +1,10 @@
-// main.ts — hand-in program for IRONBLOOM (Node, standard library only).
-// The game is this directory's game/ folder: plain static files a desktop
-// browser loads offline (game/index.html plus its ES modules, no library,
-// no network request). This program copies game/ and screenshots/ beside
-// itself to /output (or MAKEFUN_OUTPUT_DIR outside the grader) and writes
-// /output/dossier.json with buildDossier from the vendored make.fun kit.
+// main.ts — hand-in program for INKBOUND RONIN (Node, standard library
+// only). The game is this directory's game/ folder: plain static files a
+// desktop browser loads offline (game/index.html plus its ES modules, no
+// library, no network request). This program copies game/ and
+// screenshots/ beside itself to /output (or MAKEFUN_OUTPUT_DIR outside
+// the grader) and writes /output/dossier.json with buildDossier from the
+// vendored make.fun kit.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +32,7 @@ const caps: DossierCaps = {
 
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log('IRONBLOOM handed in: game/, screenshots/ and dossier.json written to', out);
+  console.log('INKBOUND RONIN handed in: game/, screenshots/ and dossier.json written to', out);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error('main.ts: no dossier.json written:', err.message);
