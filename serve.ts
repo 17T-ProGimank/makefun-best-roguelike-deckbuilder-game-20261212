@@ -1,6 +1,6 @@
-// Tiny static server for game/ (Node 22, standard library only):
-// `node serve.ts [--port N]` then open http://localhost:8080.
-// Serves only files inside game/, with the MIME types a browser game needs.
+// serve.ts — a tiny static server for game/ (Node, standard library
+// only): `node serve.ts` serves the game on http://localhost:8080 so it
+// can be played locally with no build step. Development convenience only.
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
@@ -8,22 +8,19 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('./game', import.meta.url)));
 const args = process.argv.slice(2);
-const portAt = args.indexOf('--port');
-const asked = portAt === -1 ? 8080 : Number(args[portAt + 1]);
-const port = Number.isInteger(asked) && asked > 0 && asked < 65536 ? asked : 8080;
+const portIndex = args.indexOf('--port');
+const requested = portIndex === -1 ? 8080 : Number(args[portIndex + 1]);
+const port = Number.isInteger(requested) && requested > 0 && requested < 65536 ? requested : 8080;
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
-  '.txt': 'text/plain; charset=utf-8',
 };
 
 createServer((request, response) => {
@@ -57,5 +54,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Glasshouse of Thorns is on http://localhost:${port}`);
+  console.log(`IRONBLOOM is growing on http://localhost:${port}`);
 });
