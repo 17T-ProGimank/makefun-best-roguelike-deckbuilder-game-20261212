@@ -1,22 +1,17 @@
-// input.js — mouse and keyboard, translated into (action, arg) dispatches
-// that main.js interprets. Rendering marks every clickable with data-action.
-export function attachInput(root, dispatch) {
-  root.addEventListener('click', (event) => {
-    const el = event.target.closest('[data-action]');
-    if (!el || el.disabled) return;
-    dispatch(el.dataset.action, el.dataset.arg);
-  });
-
-  window.addEventListener('keydown', (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    const key = event.key.toLowerCase();
-    if (key >= '1' && key <= '9') dispatch('keyCard', Number(key) - 1);
-    else if (key === 'e') dispatch('endTurn');
-    else if (key === 'd') dispatch('deck');
-    else if (key === 'm') dispatch('mapPeek');
-    else if (key === 'escape') dispatch('escape');
-    else if (key === 'enter' || key === ' ') dispatch('confirm');
-    else return;
-    event.preventDefault();
+// input.js — keyboard play: 1-9 play a card (then 1-9 pick a target),
+// E ends the turn, M peeks at the map, D opens the deck, Esc closes.
+export function installKeyboard(handlers) {
+  window.addEventListener('keydown', (ev) => {
+    if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) {
+      if (ev.key === 'Enter') handlers.onSeedEnter && handlers.onSeedEnter();
+      return;
+    }
+    const k = ev.key.toLowerCase();
+    if (k >= '1' && k <= '9') handlers.onNumber(Number(k) - 1);
+    else if (k === 'e') handlers.onEndTurn();
+    else if (k === 'm') handlers.onMap();
+    else if (k === 'd') handlers.onDeck();
+    else if (k === 'escape') handlers.onEscape();
+    else if (k === 'enter') handlers.onEnter && handlers.onEnter();
   });
 }
